@@ -2,9 +2,9 @@
 default:
     devbox shell
 
-# Run a day:  just day 01
-day n:
-    devbox run -- go run ./day-{{n}}
+# Run a day:  just day 01   (example input: just day 01 -example)
+day n *args:
+    devbox run -- go run ./day-{{n}} {{args}}
 
 # Create a new day from day-00: just new 02
 new n:
