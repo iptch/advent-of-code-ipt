@@ -1,0 +1,11 @@
+# `just` with no arguments starts the devbox shell
+default:
+    devbox shell
+
+# Run a day:  just day 01
+day n:
+    devbox run -- go run ./day-{{n}}
+
+# Create a new day from day-00: just new 02
+new n:
+    ./new-day.sh {{n}}
