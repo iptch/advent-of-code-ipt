@@ -6,7 +6,7 @@ type Result<T> = ::std::result::Result<T, Box<dyn ::std::error::Error>>;
 
 #[derive(Debug, Clone)]
 struct Input {
-    lines: Vec<(u32, u32)>,
+    lines: Vec<u32>,
 }
 
 impl FromStr for Input {
@@ -14,56 +14,30 @@ impl FromStr for Input {
 
     fn from_str(s: &str) -> Result<Input> {
         Ok(Input {
-            lines: s
-                .lines()
-                .map(|l| l.split("   "))
-                .map(|mut v| {
-                    (
-                        v.next()
-                            .expect("should have first element")
-                            .parse()
-                            .expect("should be a u32"),
-                        v.next()
-                            .expect("should have second element")
-                            .parse()
-                            .expect("should be a u32"),
-                    )
-                })
-                .collect(),
+            lines: s.lines().map(|v| v.parse().unwrap()).collect(),
         })
     }
 }
 
-fn part_1(input: &Input) -> u32 {
-    let mut first = Vec::new();
-    let mut second = Vec::new();
-    for line in input.lines.iter() {
-        first.push(line.0);
-        second.push(line.1);
+fn solve<F>(input: &Input, mut fun: F) -> u32
+where
+    F: FnMut(&isize, &isize) -> std::cmp::Ordering,
+{
+    let mut counts = HashMap::new();
+    for val in input.lines.iter() {
+        *counts.entry(val).or_insert(0) += 1;
     }
-    first.sort();
-    second.sort();
-    let distance = first
-        .iter()
-        .zip(second.iter())
-        .fold(0, |acc, (f, s)| acc + f.abs_diff(*s));
-    distance
+    let mut sorted: Vec<(&u32, isize)> = counts.into_iter().collect();
+    sorted.sort_unstable_by(|(_, v1), (_, v2)| fun(v1, v2));
+    sorted.iter().take(3).map(|(k, _)| *k).product()
+}
+
+fn part_1(input: &Input) -> u32 {
+    solve(input, |v1, v2| v2.cmp(v1))
 }
 
 fn part_2(input: &Input) -> u32 {
-    let mut first = Vec::new();
-    let mut second = HashMap::new();
-    for line in input.lines.iter() {
-        first.push(line.0);
-        if let Some(x) = second.get_mut(&line.1) {
-            *x += 1;
-        } else {
-            second.insert(&line.1, 1);
-        }
-    }
-    first
-        .iter()
-        .fold(0, |acc, e| acc + e * second.get(&e).unwrap_or(&0))
+    solve(input, |v1, v2| v1.cmp(v2))
 }
 
 fn main() -> Result<()> {
@@ -85,14 +59,14 @@ mod test {
     #[test]
     fn test_example_part_1() -> Result<()> {
         let res = part_1(&INPUT.parse()?);
-        assert_eq!(11, res);
+        assert_eq!(186276, res);
         Ok(())
     }
 
     #[test]
     fn test_example_part_2() -> Result<()> {
         let res = part_2(&INPUT.parse()?);
-        assert_eq!(31, res);
+        assert_eq!(193050, res);
         Ok(())
     }
 }
