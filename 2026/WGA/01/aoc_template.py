@@ -6,11 +6,39 @@ import sys
 def parse(puzzle_input):
     """Parse input."""
 
+    return puzzle_input.splitlines()
+
 def part1(data):
     """Solve part 1."""
+    num = {}
+
+    for i in data:
+        num[i] = data.count(i)
+
+    counts = dict(sorted(num.items(), key=lambda item: item[1]))
+    top3 = list(counts.keys())[-3:]
+
+    result = 1
+    for j in top3:
+        result *= int(j)
+
+    return result
 
 def part2(data):
     """Solve part 2."""
+    num = {}
+
+    for i in data:
+        num[i] = data.count(i)
+
+    counts = dict(sorted(num.items(), key=lambda item: item[1]))
+    top3 = list(counts.keys())[:3]
+
+    result = 1
+    for j in top3:
+        result *= int(j)
+
+    return result
 
 def solve(puzzle_input):
     """Solve the puzzle for the given input."""
