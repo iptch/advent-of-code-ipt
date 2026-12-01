@@ -19,3 +19,7 @@ cargo test
 # run a specific days solution on the problem input
 cargo run --bin day-XY
 ```
+
+There is a meme to conform with repository requirements:
+
+![meme](./assets/meme.jpg)
