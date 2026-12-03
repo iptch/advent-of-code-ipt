@@ -1,0 +1,10 @@
+[package]
+name = "day-03"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+itertools = "0.15.0"
+
+[dev-dependencies]
+rstest = "0.29.1"
