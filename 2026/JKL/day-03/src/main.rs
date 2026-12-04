@@ -2,7 +2,7 @@ use std::str::FromStr;
 
 use itertools::Itertools;
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 struct Input {
     map: Vec<Vec<bool>>,
 }
@@ -70,10 +70,10 @@ impl Input {
 }
 
 fn main() {
-    let input = include_str!("../input.txt");
-    let answer = puzzle_1(input.parse().unwrap());
+    let input: Input = include_str!("../input.txt").parse().unwrap();
+    let answer = puzzle_1(input.clone());
     println!("The solution to part 1 is '{}'", answer);
-    let answer = puzzle_2(input.parse().unwrap());
+    let answer = puzzle_2(input);
     println!("The solution to part 2 is '{}'", answer);
 }
 
