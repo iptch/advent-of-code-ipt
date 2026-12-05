@@ -1,4 +1,7 @@
-use std::{collections::{HashMap, hash_map::Entry}, str::FromStr};
+use std::{
+    collections::{HashMap, hash_map::Entry},
+    str::FromStr,
+};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(i64)]
@@ -66,20 +69,25 @@ fn compute_barcode_length(barcode: Vec<Color>) -> i64 {
         .filter(|(c, _)| *c != Color::Unknown)
         .collect();
 
-    for i in 1..n+1 {
-        let Ok(_) = pos.iter().map(|(c, j)| (j % i, c)).try_fold(HashMap::new(), |mut m, (k, v)|{
-            match m.entry(k) {
-                Entry::Vacant(e) => {e.insert(v); Ok(m)}
-                Entry::Occupied(e) if *e.get() == v => Ok(m),
-                Entry::Occupied(_) => Err(()),
-            }
-        }) else {
+    for i in 1..n + 1 {
+        let Ok(_) =
+            pos.iter()
+                .map(|(c, j)| (j % i, c))
+                .try_fold(HashMap::new(), |mut m, (k, v)| match m.entry(k) {
+                    Entry::Vacant(e) => {
+                        e.insert(v);
+                        Ok(m)
+                    }
+                    Entry::Occupied(e) if *e.get() == v => Ok(m),
+                    Entry::Occupied(_) => Err(()),
+                })
+        else {
             continue;
         };
-        return i as i64
+        return i as i64;
     }
 
-    unreachable!("the loop should never return")
+    unreachable!("the loop should never exit")
 }
 
 fn puzzle_1(input: Input) -> i64 {
