@@ -1,7 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/main/.schema/devbox.schema.json",
-  "packages": ["go@latest"],
+  "packages": [
+    "go@latest",
+    "python@3.12",
+    "python312Packages.numpy@latest"
+  ],
   "shell": {
-    "init_hook": ["echo \"Go $(go version)\""]
+    "init_hook": ["echo \"Go $(go version)\"", "echo \"$(python --version)\""]
   }
 }
